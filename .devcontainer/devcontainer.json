@@ -1,0 +1,26 @@
+{
+  "name": "News RP SA-MP Android",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "containerEnv": {
+    "ANDROID_HOME": "/opt/android-sdk",
+    "ANDROID_SDK_ROOT": "/opt/android-sdk",
+    "ANDROID_NDK_ROOT": "/opt/android-sdk/ndk/26.2.11394342"
+  },
+  "postCreateCommand": "bash .devcontainer/setup-android.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "redhat.java",
+        "naco0646.android-snippets"
+      ],
+      "settings": {
+        "java.compile.nullAnalysis.mode": "disabled"
+      }
+    }
+  },
+  "remoteUser": "root",
+  "mounts": [
+    "source=gradle-cache-medusa,target=/root/.gradle,type=volume"
+  ]
+}
