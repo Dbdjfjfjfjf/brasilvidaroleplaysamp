@@ -9,7 +9,7 @@ LOCAL_SRC_FILES := vendor/libs/libopus.a
 include $(PREBUILT_STATIC_LIBRARY)
 
 # ======================================================
-# 2) Biblioteca SAMPMobileCef (prebuilt)  👈 ADICIONADO
+# 2) Biblioteca SAMPMobileCef (prebuilt)
 # ======================================================
 include $(CLEAR_VARS)
 LOCAL_MODULE := libSAMPMobileCef
@@ -23,6 +23,8 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := libSAMP
 
 LOCAL_C_INCLUDES += $(wildcard $(LOCAL_PATH)/vendor/)
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/gui
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/gui/samp_widgets
 
 # Arquivos fonte
 FILE_LIST := $(wildcard $(LOCAL_PATH)/*.c*)
@@ -33,6 +35,7 @@ FILE_LIST += $(wildcard $(LOCAL_PATH)/**/**/**/**/*.c*)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/**/**/**/**/**/*.c*)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/**/**/**/**/**/**/*.c*)
 
+FILE_LIST := $(filter %.c %.cpp %.cc,$(FILE_LIST))
 LOCAL_SRC_FILES := $(FILE_LIST:$(LOCAL_PATH)/%=%)
 
 # Bibliotecas padrões
@@ -41,7 +44,7 @@ LOCAL_LDLIBS := -llog -lz -ljnigraphics -landroid -lEGL -lGLESv2 -lOpenSLES
 # Linkagem das libs estáticas
 LOCAL_STATIC_LIBRARIES := \
     libopus \
-    libSAMPMobileCef    # 👈 ADICIONADO
+    libSAMPMobileCef
 
 # Flags de compilação
 LOCAL_CPPFLAGS := -w -s -Wall -fvisibility=default -pthread -O2 -std=c++14 -fexceptions -frtti -fstrict-aliasing -fno-omit-frame-pointer -mfloat-abi=soft -fstack-protector -fno-short-enums

@@ -39,3 +39,6 @@ app/src/main/jniLibs/**/*.so
 jni/**/*.a
 app/libs/*.aar
 app/libs/*.jar
+
+/obj/
+/libs/
